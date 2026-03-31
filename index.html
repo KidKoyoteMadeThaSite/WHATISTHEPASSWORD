@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+input{
+    padding:12px;
+    font-size:18px;
+    text-align:center;
+    width:220px;
+}
+</style>
+</head>
+
+<body>
+
+<input
+type="text"
+id="codeInput"
+inputmode="numeric"
+maxlength="10"
+autocomplete="off"
+oninput="checkCode(this)"
+>
+
+<script>
+
+const correctCode = "1534155000";
+const input = document.getElementById("codeInput");
+
+function checkCode(input){
+
+    input.value = input.value.replace(/[^0-9]/g,'');
+
+    if(input.value === correctCode){
+        window.location.href = "https://www.youtube.com/";
+        return;
+    }
+
+    if(input.value.length >= correctCode.length){
+        input.value = "";
+        window.close();
+    }
+}
+
+function openJumpScare(){
+
+    document.body.innerHTML = `
+    <video id="v"
+    src="brianjumpscare.mp4"
+    style="position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;background:black;"
+    playsinline>
+    </video>
+    `;
+
+    const video = document.getElementById("v");
+
+    const el = document.documentElement;
+    if(el.requestFullscreen){
+        el.requestFullscreen().catch(()=>{});
+    }
+
+    video.volume = 1;
+
+    video.play().catch(()=>{
+        video.muted = true;
+        video.play();
+    });
+
+}
+
+input.addEventListener("paste", function(e){
+
+    const pasted = (e.clipboardData || window.clipboardData).getData("text");
+    const numbersOnly = pasted.replace(/[^0-9]/g,'');
+
+    if(numbersOnly.length > 10){
+        e.preventDefault();
+        openJumpScare();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
